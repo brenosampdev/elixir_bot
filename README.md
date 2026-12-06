@@ -9,9 +9,13 @@ Trabalho da disciplina T300 - Programação Funcional (Unifor).
 - Um bot criado no [Discord Developer Portal](https://discord.com/developers/applications),
   com a opção **Message Content Intent** ligada (aba *Bot*) e adicionado a um servidor
 
+As dependências (Nostrum, HTTPoison e Jason) são baixadas com `mix deps.get`.
+Nenhuma das APIs usadas pelos comandos exige cadastro ou chave.
+
 ## Configuração do token
 
-O token não fica em nenhum arquivo do projeto. O bot lê a variável de ambiente
+O token é gerado na aba *Bot* do Developer Portal (botão **Reset Token**).
+Ele não fica em nenhum arquivo do projeto: o bot lê a variável de ambiente
 `DISCORD_TOKEN` ao iniciar (veja `config/runtime.exs`).
 
 No PowerShell:
@@ -20,7 +24,7 @@ No PowerShell:
 $env:DISCORD_TOKEN = "cole_o_token_aqui"
 ```
 
-No Linux ou macOS:
+No Linux, no macOS ou no Git Bash:
 
 ```bash
 export DISCORD_TOKEN="cole_o_token_aqui"
@@ -59,15 +63,26 @@ Para abrir o bot com o terminal interativo, use `iex -S mix`
 
 ## Comandos
 
-| Comando | O que faz | API |
-|---|---|---|
-| `!ajuda` | Mostra a lista de comandos | nenhuma |
-| `!tempo` | Mostra o clima atual em Fortaleza | [Open-Meteo](https://open-meteo.com/) |
-| `!pokemon <nome>` | Mostra número, tipos, altura, peso e imagem de um Pokémon | [PokeAPI](https://pokeapi.co/) |
-| `!conv <valor> <de> <para>` | Converte um valor entre duas moedas, por exemplo `!conv 100 USD BRL` | [Frankfurter](https://frankfurter.dev/) |
-| `!fato` | Busca um fato curioso em inglês e mostra a tradução para o português | [Useless Facts](https://uselessfacts.jsph.pl/) e [MyMemory](https://mymemory.translated.net/doc/spec.php) |
-| `!lembrar <texto>` | Guarda um lembrete para o usuário que enviou a mensagem | nenhuma (arquivo JSON local) |
-| `!lembretes` | Mostra os lembretes do usuário que enviou a mensagem | nenhuma (arquivo JSON local) |
+| Comando | Tipo | O que faz | API |
+|---|---|---|---|
+| `!tempo` | Sem parâmetro | Mostra o clima atual em Fortaleza | [Open-Meteo](https://open-meteo.com/) |
+| `!pokemon <nome>` | Um parâmetro | Mostra número, tipos, altura, peso e imagem de um Pokémon | [PokeAPI](https://pokeapi.co/) |
+| `!conv <valor> <de> <para>` | Três parâmetros | Converte um valor entre duas moedas | [Frankfurter](https://frankfurter.dev/) |
+| `!fato` | Duas APIs combinadas | Busca um fato curioso em inglês na primeira API e traduz o texto para o português na segunda | [Useless Facts](https://uselessfacts.jsph.pl/) e [MyMemory](https://mymemory.translated.net/doc/spec.php) |
+| `!lembrar <texto>` | Persistência em JSON | Guarda um lembrete para o usuário que enviou a mensagem | nenhuma (arquivo JSON local) |
+| `!lembretes` | Persistência em JSON | Mostra os lembretes do usuário que enviou a mensagem | nenhuma (arquivo JSON local) |
+| `!ajuda` | Extra | Mostra a lista de comandos | nenhuma |
+
+Exemplos de mensagens:
+
+```
+!tempo
+!pokemon pikachu
+!conv 100 USD BRL
+!fato
+!lembrar estudar para a prova
+!lembretes
+```
 
 ## Persistência
 

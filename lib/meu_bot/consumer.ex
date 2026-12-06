@@ -8,7 +8,6 @@ defmodule MeuBot.Consumer do
   alias MeuBot.Commands
   alias Nostrum.Api.Message
 
-  # Mensagens enviadas por bots (inclusive por este) são ignoradas.
   def handle_event({:MESSAGE_CREATE, %{author: %{bot: true}}, _ws_state}), do: :ignore
 
   def handle_event({:MESSAGE_CREATE, msg, _ws_state}) do
@@ -18,7 +17,6 @@ defmodule MeuBot.Consumer do
     |> reply(msg)
   end
 
-  # Despacho dos comandos: cada cláusula casa com a lista de palavras da mensagem.
   defp dispatch(["!ajuda"], _msg) do
     Commands.ajuda()
   end
