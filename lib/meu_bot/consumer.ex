@@ -22,6 +22,11 @@ defmodule MeuBot.Consumer do
   defp dispatch(["!ajuda"], _msg) do
     Commands.ajuda()
   end
+
+  defp dispatch(["!pokemon" | args], _msg) do
+    Commands.pokemon(args)
+  end
+
   defp dispatch(_words, _msg) do
     :ignore
   end

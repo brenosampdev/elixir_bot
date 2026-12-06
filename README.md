@@ -40,8 +40,20 @@ mix run --no-halt
 Para abrir o bot com o terminal interativo, use `iex -S mix`
 (no PowerShell o comando é `iex.bat -S mix`).
 
+## Organização do código
+
+| Módulo | Arquivo | Responsabilidade |
+|---|---|---|
+| `MeuBot.Application` | `lib/meu_bot/application.ex` | Ponto de entrada e árvore de supervisão |
+| `MeuBot.Consumer` | `lib/meu_bot/consumer.ex` | Recebe os eventos do Discord e despacha os comandos por pattern matching |
+| `MeuBot.Commands` | `lib/meu_bot/commands.ex` | Uma função pública por comando; cada uma chama o módulo do comando |
+| `MeuBot.Commands.Ajuda` | `lib/meu_bot/commands/ajuda.ex` | Textos do `!ajuda` e do aviso de comando não encontrado |
+| `MeuBot.Commands.Pokemon` | `lib/meu_bot/commands/pokemon.ex` | Comando `!pokemon` |
+| `MeuBot.Http` | `lib/meu_bot/http.ex` | Requisições GET e conversão da resposta de JSON |
+
 ## Comandos
 
 | Comando | O que faz | API |
 |---|---|---|
 | `!ajuda` | Mostra a lista de comandos | nenhuma |
+| `!pokemon <nome>` | Mostra número, tipos, altura, peso e imagem de um Pokémon | [PokeAPI](https://pokeapi.co/) |
