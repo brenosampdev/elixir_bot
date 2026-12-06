@@ -10,7 +10,7 @@ defmodule MeuBot.Commands do
     `!ajuda` - mostra esta lista
     """
   end
-  def notFound do
+  def not_found do
     """
     **Comando não encontrado!** Utilize:
     `!ajuda` - para exibir a lista de comandos

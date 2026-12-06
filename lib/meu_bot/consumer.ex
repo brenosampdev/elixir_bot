@@ -28,7 +28,7 @@ defmodule MeuBot.Consumer do
 
   defp reply(:ignore, msg) do
     case String.starts_with?(msg.content, "!") do
-      true -> Message.create(msg.channel_id, Commands.notFound())
+      true -> Message.create(msg.channel_id, Commands.not_found())
       false -> :ignore
     end
   end
