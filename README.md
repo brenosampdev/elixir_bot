@@ -51,6 +51,7 @@ Para abrir o bot com o terminal interativo, use `iex -S mix`
 | `MeuBot.Commands.Tempo` | `lib/meu_bot/commands/tempo.ex` | Comando `!tempo` |
 | `MeuBot.Commands.Pokemon` | `lib/meu_bot/commands/pokemon.ex` | Comando `!pokemon` |
 | `MeuBot.Commands.Conv` | `lib/meu_bot/commands/conv.ex` | Comando `!conv` |
+| `MeuBot.Commands.Fato` | `lib/meu_bot/commands/fato.ex` | Comando `!fato` |
 | `MeuBot.Http` | `lib/meu_bot/http.ex` | Requisições GET e conversão da resposta de JSON |
 
 ## Comandos
@@ -61,3 +62,4 @@ Para abrir o bot com o terminal interativo, use `iex -S mix`
 | `!tempo` | Mostra o clima atual em Fortaleza | [Open-Meteo](https://open-meteo.com/) |
 | `!pokemon <nome>` | Mostra número, tipos, altura, peso e imagem de um Pokémon | [PokeAPI](https://pokeapi.co/) |
 | `!conv <valor> <de> <para>` | Converte um valor entre duas moedas, por exemplo `!conv 100 USD BRL` | [Frankfurter](https://frankfurter.dev/) |
+| `!fato` | Busca um fato curioso em inglês e mostra a tradução para o português | [Useless Facts](https://uselessfacts.jsph.pl/) e [MyMemory](https://mymemory.translated.net/doc/spec.php) |

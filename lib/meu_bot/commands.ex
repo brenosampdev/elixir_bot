@@ -7,6 +7,7 @@ defmodule MeuBot.Commands do
 
   alias MeuBot.Commands.Ajuda
   alias MeuBot.Commands.Conv
+  alias MeuBot.Commands.Fato
   alias MeuBot.Commands.Pokemon
   alias MeuBot.Commands.Tempo
 
@@ -28,5 +29,9 @@ defmodule MeuBot.Commands do
 
   def conv(args) do
     Conv.run(args)
+  end
+
+  def fato do
+    Fato.run()
   end
 end

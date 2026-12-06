@@ -10,6 +10,7 @@ defmodule MeuBot.Commands.Ajuda do
     `!tempo` - mostra o clima atual em Fortaleza
     `!pokemon <nome>` - mostra os dados de um Pokémon
     `!conv <valor> <de> <para>` - converte um valor entre duas moedas
+    `!fato` - mostra um fato curioso traduzido para o português
     """
   end
 

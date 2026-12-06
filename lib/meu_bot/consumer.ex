@@ -35,6 +35,10 @@ defmodule MeuBot.Consumer do
     Commands.conv(args)
   end
 
+  defp dispatch(["!fato" | _args], _msg) do
+    Commands.fato()
+  end
+
   defp dispatch(_words, _msg) do
     :ignore
   end
