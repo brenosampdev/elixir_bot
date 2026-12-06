@@ -23,8 +23,16 @@ defmodule MeuBot.Consumer do
     Commands.ajuda()
   end
 
+  defp dispatch(["!tempo" | _args], _msg) do
+    Commands.tempo()
+  end
+
   defp dispatch(["!pokemon" | args], _msg) do
     Commands.pokemon(args)
+  end
+
+  defp dispatch(["!conv" | args], _msg) do
+    Commands.conv(args)
   end
 
   defp dispatch(_words, _msg) do

@@ -6,7 +6,9 @@ defmodule MeuBot.Commands do
   """
 
   alias MeuBot.Commands.Ajuda
+  alias MeuBot.Commands.Conv
   alias MeuBot.Commands.Pokemon
+  alias MeuBot.Commands.Tempo
 
   def ajuda do
     Ajuda.run()
@@ -16,7 +18,15 @@ defmodule MeuBot.Commands do
     Ajuda.not_found()
   end
 
+  def tempo do
+    Tempo.run()
+  end
+
   def pokemon(args) do
     Pokemon.run(args)
+  end
+
+  def conv(args) do
+    Conv.run(args)
   end
 end

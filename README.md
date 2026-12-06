@@ -48,7 +48,9 @@ Para abrir o bot com o terminal interativo, use `iex -S mix`
 | `MeuBot.Consumer` | `lib/meu_bot/consumer.ex` | Recebe os eventos do Discord e despacha os comandos por pattern matching |
 | `MeuBot.Commands` | `lib/meu_bot/commands.ex` | Uma função pública por comando; cada uma chama o módulo do comando |
 | `MeuBot.Commands.Ajuda` | `lib/meu_bot/commands/ajuda.ex` | Textos do `!ajuda` e do aviso de comando não encontrado |
+| `MeuBot.Commands.Tempo` | `lib/meu_bot/commands/tempo.ex` | Comando `!tempo` |
 | `MeuBot.Commands.Pokemon` | `lib/meu_bot/commands/pokemon.ex` | Comando `!pokemon` |
+| `MeuBot.Commands.Conv` | `lib/meu_bot/commands/conv.ex` | Comando `!conv` |
 | `MeuBot.Http` | `lib/meu_bot/http.ex` | Requisições GET e conversão da resposta de JSON |
 
 ## Comandos
@@ -56,4 +58,6 @@ Para abrir o bot com o terminal interativo, use `iex -S mix`
 | Comando | O que faz | API |
 |---|---|---|
 | `!ajuda` | Mostra a lista de comandos | nenhuma |
+| `!tempo` | Mostra o clima atual em Fortaleza | [Open-Meteo](https://open-meteo.com/) |
 | `!pokemon <nome>` | Mostra número, tipos, altura, peso e imagem de um Pokémon | [PokeAPI](https://pokeapi.co/) |
+| `!conv <valor> <de> <para>` | Converte um valor entre duas moedas, por exemplo `!conv 100 USD BRL` | [Frankfurter](https://frankfurter.dev/) |

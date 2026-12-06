@@ -7,7 +7,9 @@ defmodule MeuBot.Commands.Ajuda do
     """
     **Comandos disponíveis**
     `!ajuda` - mostra esta lista
+    `!tempo` - mostra o clima atual em Fortaleza
     `!pokemon <nome>` - mostra os dados de um Pokémon
+    `!conv <valor> <de> <para>` - converte um valor entre duas moedas
     """
   end
 
