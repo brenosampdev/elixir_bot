@@ -39,6 +39,14 @@ defmodule MeuBot.Consumer do
     Commands.fato()
   end
 
+  defp dispatch(["!lembrar" | args], msg) do
+    Commands.lembrar(msg.author.id, args)
+  end
+
+  defp dispatch(["!lembretes" | _args], msg) do
+    Commands.lembretes(msg.author.id)
+  end
+
   defp dispatch(_words, _msg) do
     :ignore
   end

@@ -52,6 +52,9 @@ Para abrir o bot com o terminal interativo, use `iex -S mix`
 | `MeuBot.Commands.Pokemon` | `lib/meu_bot/commands/pokemon.ex` | Comando `!pokemon` |
 | `MeuBot.Commands.Conv` | `lib/meu_bot/commands/conv.ex` | Comando `!conv` |
 | `MeuBot.Commands.Fato` | `lib/meu_bot/commands/fato.ex` | Comando `!fato` |
+| `MeuBot.Commands.Lembrar` | `lib/meu_bot/commands/lembrar.ex` | Comando `!lembrar` |
+| `MeuBot.Commands.Lembretes` | `lib/meu_bot/commands/lembretes.ex` | Comando `!lembretes` |
+| `MeuBot.Store` | `lib/meu_bot/store.ex` | GenServer supervisionado que guarda os lembretes e os grava em JSON |
 | `MeuBot.Http` | `lib/meu_bot/http.ex` | Requisições GET e conversão da resposta de JSON |
 
 ## Comandos
@@ -63,3 +66,12 @@ Para abrir o bot com o terminal interativo, use `iex -S mix`
 | `!pokemon <nome>` | Mostra número, tipos, altura, peso e imagem de um Pokémon | [PokeAPI](https://pokeapi.co/) |
 | `!conv <valor> <de> <para>` | Converte um valor entre duas moedas, por exemplo `!conv 100 USD BRL` | [Frankfurter](https://frankfurter.dev/) |
 | `!fato` | Busca um fato curioso em inglês e mostra a tradução para o português | [Useless Facts](https://uselessfacts.jsph.pl/) e [MyMemory](https://mymemory.translated.net/doc/spec.php) |
+| `!lembrar <texto>` | Guarda um lembrete para o usuário que enviou a mensagem | nenhuma (arquivo JSON local) |
+| `!lembretes` | Mostra os lembretes do usuário que enviou a mensagem | nenhuma (arquivo JSON local) |
+
+## Persistência
+
+Os lembretes ficam no arquivo `dados/lembretes.json`, criado na primeira vez que alguém usa
+`!lembrar`. O `MeuBot.Store` lê esse arquivo quando o bot inicia e o regrava a cada novo
+lembrete, então os dados continuam disponíveis depois de reiniciar o bot. A pasta `dados/`
+está no `.gitignore`.

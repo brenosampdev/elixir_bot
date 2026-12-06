@@ -8,6 +8,8 @@ defmodule MeuBot.Commands do
   alias MeuBot.Commands.Ajuda
   alias MeuBot.Commands.Conv
   alias MeuBot.Commands.Fato
+  alias MeuBot.Commands.Lembrar
+  alias MeuBot.Commands.Lembretes
   alias MeuBot.Commands.Pokemon
   alias MeuBot.Commands.Tempo
 
@@ -33,5 +35,13 @@ defmodule MeuBot.Commands do
 
   def fato do
     Fato.run()
+  end
+
+  def lembrar(user_id, args) do
+    Lembrar.run(user_id, args)
+  end
+
+  def lembretes(user_id) do
+    Lembretes.run(user_id)
   end
 end

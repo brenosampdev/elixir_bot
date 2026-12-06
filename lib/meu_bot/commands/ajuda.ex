@@ -11,6 +11,8 @@ defmodule MeuBot.Commands.Ajuda do
     `!pokemon <nome>` - mostra os dados de um Pokémon
     `!conv <valor> <de> <para>` - converte um valor entre duas moedas
     `!fato` - mostra um fato curioso traduzido para o português
+    `!lembrar <texto>` - guarda um lembrete para você
+    `!lembretes` - mostra os seus lembretes
     """
   end
 

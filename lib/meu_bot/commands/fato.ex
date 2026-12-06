@@ -12,6 +12,7 @@ defmodule MeuBot.Commands.Fato do
   def run do
     @fact_url
     |> Http.get_json()
+    # |> IO.inspect()
     |> translate()
     |> format()
   end
